@@ -44,23 +44,27 @@ log() { printf '%s\n' "$*"; }
 warn() { printf '%s%s: %s%s\n' "${YELLOW}" "${PROG}" "$*" "${RESET}" >&2; }
 
 # die <exit-code> <message...>
-die() {
+die()
+{
   local code="$1"
   shift
   printf '%s%s: %s%s\n' "${RED}" "${PROG}" "$*" "${RESET}" >&2
   exit "${code}"
 }
 
-vlog() {
+vlog()
+{
   [[ "${VERBOSE}" == true ]] || return 0
   printf '%s%s%s\n' "${DIM}" "$*" "${RESET}" >&2
 }
 
-need() {
+need()
+{
   command -v "$1" >/dev/null 2>&1 || die 1 "required command not found: $1"
 }
 
-usage() {
+usage()
+{
   cat <<EOF
 Usage: ${PROG} [OPTIONS] FORMULA VERSION
 
@@ -158,7 +162,8 @@ FORMULA_FILE="Formula/${FORMULA}.rb"
 
 WORKDIR=""
 # shellcheck disable=SC2329  # invoked by the trap below
-cleanup() {
+cleanup()
+{
   [[ -n "${WORKDIR}" && -d "${WORKDIR}" ]] && rm -rf "${WORKDIR}"
   return 0
 }
@@ -167,7 +172,8 @@ WORKDIR="$(mktemp -d "${TMPDIR:-/tmp}/${PROG}.XXXXXX")"
 
 # --- Helpers ------------------------------------------------------------
 
-run() {
+run()
+{
   if [[ "${DRY_RUN}" == true ]]
   then
     printf '%s[dry-run]%s %s\n' "${DIM}" "${RESET}" "$*"
@@ -181,7 +187,8 @@ run() {
 # It exits rather than returning a status because the only caller wanted
 # exactly that, and a function invoked in an `||` condition silently disables
 # set -e for everything it calls — which this tap's CI rejects (SC2310).
-confirm_or_die() {
+confirm_or_die()
+{
   [[ "${ASSUME_YES}" == true ]] && return 0
   [[ "${DRY_RUN}" == true ]] && return 0
   [[ -t 0 ]] || die 3 "$1 — no terminal to ask on; pass -y to proceed"
@@ -200,7 +207,8 @@ confirm_or_die() {
 # test-bot builds against the wrong tree. Both are cheaper to refuse than to
 # unpick once the PR is open. Like confirm_or_die, this exits rather than
 # returning a status — see the note there (SC2310).
-require_clean_current_checkout() {
+require_clean_current_checkout()
+{
   git rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
     die 4 "not inside a git working tree"
 
