@@ -42,11 +42,12 @@ contains is byte-identical.
 
 **Changes go through a pull request, not a direct push to `main`.**
 
-- `.github/workflows/tests.yml` — `brew test-bot` on `ubuntu-24.04`,
-  `macos-15-intel` and `macos-26`. `--only-formulae` (build + bottle) on pull
-  requests only; pushes to `main` get `--only-tap-syntax`. `fail-fast: false` is
-  deliberate: Linux is expected to skip macOS-only formulae rather than block
-  the matrix.
+- `.github/workflows/tests.yml` — `brew test-bot` on `ubuntu-24.04`
+  and `macos-26`. There is no Intel macOS runner because Homebrew no longer
+  ships Intel macOS bottles for `shellcheck` and `shfmt`, which the syntax check
+  installs. `--only-formulae` (build + bottle) on pull requests only; pushes to
+  `main` get `--only-tap-syntax`. `fail-fast: false` is deliberate: Linux is
+  expected to skip macOS-only formulae rather than block the matrix.
 - `.github/workflows/publish.yml` — applying the `pr-pull` label to a pull
   request runs `brew pr-pull`, which pulls the bottle artifacts from the test
   run, commits them to `main` and deletes the branch. Do not hand-edit bottle
